@@ -1,7 +1,13 @@
 # realmjoin-package-jumpstarter
 
 ## Usage
-JumpstartRealmJoinPackage.ps1 [-RepositoryPath \<string\>] [-RepositoryName \<string\>] [-RepositoryNamespace \<string\>] [-GitlabPersonalAccessToken \<string\>] [-GitUseSsh] [-DoNotQueryParameters] [-DoNotCreateRepository] [-DoNotCloneRepository] [-DoNotCopyTemplate] [-DoNotRunTemplateScript] [\<CommonParameters\>]
+JumpstartRealmJoinPackage.ps1 [-RepositoryPath \<string\>] [-RepositoryName \<string\>] [-RepositoryNamespace \<string\>] [-GitlabPersonalAccessToken \<string\>] [-ForceBrowserLogin] [-DoNotUseBrowserLogin] [-GitUseSsh] [-DoNotQueryParameters] [-DoNotCreateRepository] [-DoNotCloneRepository] [-DoNotCopyTemplate] [-DoNotRunTemplateScript] [\<CommonParameters\>]
+
+## GitLab Authentication
+A personal access token is used if one is available (parameter `-GitlabPersonalAccessToken`, env var `GitLabToken` or a `gl.token` file in the current or parent directory). Otherwise the script opens the default browser to sign in to GitLab.
+
+* `-ForceBrowserLogin`: sign in using the browser even if a personal access token is available.
+* `-DoNotUseBrowserLogin`: never open the browser, ask for a personal access token instead.
 
 ## Run Directly from GitHub (without parameters)
 ```
